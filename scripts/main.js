@@ -86,6 +86,39 @@ function closeLightbox() {
 let slideIndexes = {};
 
 document.addEventListener("DOMContentLoaded", () => {
+    const navShell = document.querySelector(".nav-shell");
+    const navToggle = document.querySelector(".nav-toggle");
+
+    if (navShell && navToggle) {
+        const mobileNavMedia = window.matchMedia("(max-width: 680px)");
+        const closeNav = () => {
+            const isMobile = mobileNavMedia.matches;
+            navShell.classList.toggle("is-collapsed", isMobile);
+            navToggle.setAttribute("aria-expanded", String(!isMobile));
+        };
+
+        closeNav();
+        window.addEventListener("resize", closeNav);
+        navToggle.addEventListener("click", () => {
+            if (!mobileNavMedia.matches) return;
+
+            const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
+            navShell.classList.toggle("is-collapsed", isExpanded);
+            navToggle.setAttribute("aria-expanded", String(!isExpanded));
+        });
+
+        navShell.querySelectorAll(".nav-link").forEach((link) => {
+            link.addEventListener("click", closeNav);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (mobileNavMedia.matches && event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+                closeNav();
+                navToggle.focus();
+            }
+        });
+    }
+
     document.querySelectorAll(".image-slider").forEach((slider, index) => {
         const sliderKey = slider.dataset.sliderId || `slider-${index}`;
         slideIndexes[sliderKey] = 1;

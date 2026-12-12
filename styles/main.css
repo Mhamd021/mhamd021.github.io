@@ -180,6 +180,10 @@ img {
     background: rgba(15, 23, 42, 0.52);
 }
 
+.nav-toggle {
+    display: none;
+}
+
 .nav-link {
     min-width: 76px;
     border-radius: 12px;
@@ -1196,21 +1200,45 @@ a.contact-item:hover {
         min-height: auto;
         padding: 10px 12px 12px;
         border-radius: 18px;
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr auto;
         gap: 10px;
+    }
+
+    .nav-toggle {
+        display: grid;
+        grid-column: 2;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text);
+        background: rgba(15, 23, 42, 0.72);
+        cursor: pointer;
+    }
+
+    .nav-toggle:hover {
+        border-color: var(--line-strong);
+        background: rgba(59, 130, 246, 0.14);
     }
 
     .nav-links {
         position: static;
-        grid-column: 1;
+        grid-column: 1 / -1;
         width: 100%;
         margin-top: 2px;
-        overflow-x: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .nav-shell.is-collapsed .nav-links {
+        display: none;
     }
 
     .nav-link {
         font-size: 0.78rem;
         padding-inline: 10px;
+        text-align: left;
     }
 
     h1 {

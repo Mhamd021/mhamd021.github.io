@@ -36,7 +36,10 @@
                     <span>Backend Engineer</span>
                 </span>
             </a>
-            <div class="nav-links">
+            <button class="nav-toggle" type="button" aria-expanded="true" aria-controls="primary-nav-links" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div class="nav-links" id="primary-nav-links">
                 <a class="nav-link active" href="#home">Home</a>
                 <a class="nav-link" href="#about">About</a>
                 <a class="nav-link" href="#projects">Projects</a>
@@ -53,8 +56,9 @@
         <section class="hero reveal" id="home">
             <div class="hero-layout">
                 <div class="hero-copy-block">
-                    <p class="availability"><span></span>Open to relocation</p>
-                    
+                    <p class="availability"><span></span>Open to relocation </p>
+                    <p class="availability"><span></span>Open to remote work</p>
+
                     <h2>
                         <span>I BUILD</span>
                         <span>SCALABLE</span>
@@ -106,13 +110,13 @@
             <div class="about-panel">
                 <div class="about-copy">
                     <p>
-                        I focus on backend systems that are dependable under real traffic: event-driven services,
+                        I focus on backend systems that are dependable under concurrency and failure: event-driven services,
                         queue-driven workflows, data consistency patterns, and APIs that are easy to reason about and
                         evolve.
                     </p>
                     <p>
                         My work spans delivery platforms, digital queues, configurators, and analytics-driven
-                        applications, always with an emphasis on clean architecture, observability, and maintainability.
+                        applications, always with an emphasis on clean architecture and maintainability.
                     </p>
                     <div class="about-points">
                         <span>Production systems</span>
@@ -355,7 +359,18 @@
   </div>
 
   <div class="articles-grid">
-
+     <a class="article-card"
+       href="https://dev.to/don21/cancel-or-send-one-winner-an-order-flow-on-prisma-postgres-and-compute-4apc"
+       target="_blank" rel="noreferrer">
+      <div class="article-body">
+        <p class="article-tag">Prisma</p>
+        <h3 class="article-title">Cancel or send: one winner An order flow on Prisma Postgres and Compute.</h3>
+        <p class="article-desc">an order flow with a 10-minute grace period. Cancellation and dispatch must have exactly one winner in the database.</p>
+      </div>
+      <div class="article-footer">
+        Read on dev.to <i class="fas fa-external-link-alt"></i>
+      </div>
+    </a>
     <a class="article-card"
        href="https://coderlegion.com/29812/why-i-chose-a-simple-capability-token-for-waitless-and-when-i-would-harden-it"
        target="_blank" rel="noreferrer">
@@ -443,7 +458,7 @@
                     <p class="section-kicker">Contact</p>
                     <h2 class="section-title">Available for backend roles in Europe.</h2>
                     <p class="contact-note">
-                        Backend Engineer roles &bull; English professional B2/C1 &bull; B2 ÖSD certified
+                        Backend Engineer roles &bull; English professional,working langauge &bull; German B2 ÖSD certified
                     </p>
                 </div>
                 <div class="contact-list">
@@ -461,7 +476,7 @@
                     </a>
                     <div class="contact-item">
                         <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        <span>Syria &bull; Open to relocation</span>
+                        <span>Syria &bull; Open to relocation &bull; Open to remote</span>
                     </div>
                 </div>
             </div>
@@ -634,7 +649,7 @@
                         <li><i class="fas fa-check-circle"></i><span>WebSockets push position updates only on real state changes.</span></li>
                         <li><i class="fas fa-check-circle"></i><span>BullMQ keeps email notifications asynchronous and restart-safe.</span></li>
                         <li><i class="fas fa-check-circle"></i><span>Customer access through QR/link tokens without accounts.</span></li>
-                        <li><i class="fas fa-check-circle"></i><span>MongoDB record varaible-shape events for analytics</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>MongoDB record variable-shaped events for analytics</span></li>
                     </ul>
                     <div class="modal-actions">
                         <a class="link-btn primary" href="https://github.com/Mhamd021/waitless" target="_blank" rel="noreferrer">GitHub</a>
@@ -663,16 +678,12 @@
           </div>
           <div class="architecture-node">
             <strong>Capability-URL Tokens</strong>
-            <span>No login for customers.The tracking token is a deliberate "security by unguessability" choice, not just a convenience ID — a UUIDv4 capability credential, not a sequential identifier.</span>
+            <span>No login for customers. The tracking token is a deliberate "security by unguessability" choice, not just a convenience ID — a UUIDv4 capability credential, not a sequential identifier.</span>
           </div>
         </div>
         <div class="architecture-node">
           <strong>MongoDB</strong>
           <span>MongoDB as a dedicated event log. each queue action  written as a document with flexible per-event metadata, then aggregated via MongoDB pipeline to produce live no-show rate, completion rate, and drop-off rate per queue.</span>
-        </div>
-         <div class="architecture-node">
-          <strong>Atomic Position Assignment</strong>
-          <span>Position updates are handled atomically to ensure data consistency.</span>
         </div>
         <div class="architecture-node">
           <strong>Docker Compose</strong>
@@ -718,9 +729,9 @@
             </div>
             <div class="architecture-map">
         <div class="architecture-node accented">
-          <strong>Full-Stack Tracker</strong>
-          <span>Built to manage my own Germany job search 
-                real tool, real use case.</span>
+          <strong>Under Development</strong>
+          <span>the project is under development and some of the statements might not reflect the depth of this project.
+            </span>
         </div>
         <div class="architecture-branch">
           <div class="architecture-node">
@@ -737,7 +748,7 @@
         <div class="architecture-branch">
           <div class="architecture-node">
             <strong>PostgreSQL + Prisma v7</strong>
-            <span>Two tables: User and Application.
+            <span>Three tables: User,Application and Statushistory.
                   Prisma pg adapter for direct pool connection.</span>
           </div>
           <div class="architecture-node">
@@ -748,8 +759,8 @@
         </div>
         <div class="architecture-node">
           <strong>Why GraphQL?</strong>
-          <span>One query returns applications + stats + filters
-                no multiple REST endpoints needed.</span>
+          <span>The client asks for exactly the fields it needs from one typed endpoint,
+            and the schema is generated from the code</span>
         </div>
       </div>
         </div>
